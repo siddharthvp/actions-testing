@@ -10,10 +10,9 @@ components.set( 'Multiple wizards / general issue (meta)', 'meta' );
 async function ensureLabels( github, repo ) {
 	const api = github.rest.issues;
 	const labels = await github.paginate( api.listLabelsForRepo, repo );
-	const colors = { bug: 'd73a4a', meta: 'ced4da' };
-	for ( const name of [ 'bug', ...components.values() ] ) {
+	for ( const name of components.values() ) {
 		if ( !labels.some( ( label ) => label.name.toLowerCase() === name ) ) {
-			await api.createLabel( { ...repo, name, color: colors[ name ] || 'bfdadc' } );
+			await api.createLabel( { ...repo, name, color: name === 'meta' ? 'ced4da' : 'bfdadc' } );
 		}
 	}
 }

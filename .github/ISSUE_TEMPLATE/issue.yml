@@ -1,6 +1,5 @@
-name: Bug report
-description: Report unexpected behaviour in a wizard or the repository.
-labels: [bug]
+name: Bug report or feature request
+description: Report a problem or suggest an improvement.
 body:
   - type: dropdown
     id: wizard
@@ -18,6 +17,6 @@ body:
   - type: textarea
     id: description
     attributes:
-      label: Describe the bug
+      label: Describe the bug or feature request
     validations:
       required: true
