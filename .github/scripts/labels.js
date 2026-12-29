@@ -10,8 +10,8 @@ components.set( 'Multiple wizards / general issue (meta)', 'meta' );
 async function ensureLabels( github, repo ) {
 	const api = github.rest.issues;
 	const labels = await github.paginate( api.listLabelsForRepo, repo );
-	const colors = { bug: 'd73a4a', enhancement: 'a2eeef', meta: 'ced4da' };
-	for ( const name of [ 'bug', 'enhancement', ...components.values() ] ) {
+	const colors = { bug: 'd73a4a', meta: 'ced4da' };
+	for ( const name of [ 'bug', ...components.values() ] ) {
 		if ( !labels.some( ( label ) => label.name.toLowerCase() === name ) ) {
 			await api.createLabel( { ...repo, name, color: colors[ name ] || 'bfdadc' } );
 		}
@@ -20,7 +20,7 @@ async function ensureLabels( github, repo ) {
 
 async function labelIssue( api, repo, issue ) {
 	// The dropdown is the first field. Never use free-form text as a label.
-	const match = /^### Which wizard is affected\?\s*\n([^\n]+)/.exec( issue.body || '' );
+	const match = /^### Which (?:script|wizard) is affected\?\s*\n([^\n]+)/.exec( issue.body || '' );
 	const selected = match && components.get( match[ 1 ].trim() );
 	if ( !selected ) {
 		return;
