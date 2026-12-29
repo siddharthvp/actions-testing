@@ -1,0 +1,45 @@
+name: Bug report
+description: Report unexpected behaviour in a wizard or the repository.
+labels: [bug]
+body:
+  - type: dropdown
+    id: wizard
+    attributes:
+      label: Which wizard is affected?
+      options:
+        - AfC submission wizard
+        - AfC WikiProject tagging wizard
+        - AfC help desk wizard
+        - DYK nomination wizard
+        - G13 restoration wizard
+        - Multiple wizards / general issue (meta)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: What went wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: Include the Wikipedia page URL if relevant.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happened instead?
+      description: Include any error messages or screenshots. Remove private details.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser and Wikipedia skin

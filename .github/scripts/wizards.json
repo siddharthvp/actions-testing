@@ -1,0 +1,22 @@
+{
+  "afc-submit": {
+    "name": "AfC submission wizard",
+    "page": "AFC-submit-wizard.js"
+  },
+  "afc-project-tags": {
+    "name": "AfC WikiProject tagging wizard",
+    "page": "AFC-add-project-tags.js"
+  },
+  "afchd": {
+    "name": "AfC help desk wizard",
+    "page": "AFCHD-wizard.js"
+  },
+  "dyk": {
+    "name": "DYK nomination wizard",
+    "page": "DYK-nomination-wizard.js"
+  },
+  "g13": {
+    "name": "G13 restoration wizard",
+    "page": "G13-restore-wizard.js"
+  }
+}

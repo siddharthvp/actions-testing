@@ -1,0 +1,34 @@
+afc-submit:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/afc-submit-wizard.js
+          - tests/afc-submit-wizard.test.js
+afc-project-tags:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/afc-add-project-tags.js
+          - tests/afc-add-project-tags.test.js
+afchd:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/afchd-wizard.js
+          - tests/afchd-wizard.test.js
+dyk:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/dyk-nomination-wizard.js
+          - tests/dyk-nomination-wizard.test.js
+g13:
+  - changed-files:
+      - any-glob-to-any-file:
+          - src/g13-restore-wizard.js
+          - tests/g13-restore-wizard.test.js
+meta:
+  - changed-files:
+      - any-glob-to-any-file:
+          - '*'
+          - .github/**
+          - scripts/**
+          - tests/setup.test.js
+          - tests/labels.test.js
+          - tests/deploy.test.js

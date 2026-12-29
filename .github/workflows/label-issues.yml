@@ -1,0 +1,31 @@
+name: Set up labels and label issues
+on:
+  issues:
+    types: [opened, edited, reopened]
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - .github/scripts/wizards.json
+      - .github/scripts/labels.js
+      - .github/workflows/label-issues.yml
+permissions:
+  contents: read
+  issues: write
+jobs:
+  labels:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/github-script@v9
+        with:
+          script: |
+            const { ensureLabels, labelIssue } = require('./.github/scripts/labels.js')
+            const api = github.rest.issues
+            if (context.eventName === 'issues') {
+              await labelIssue(api, context.repo, context.payload.issue)
+            } else {
+              await ensureLabels(github, context.repo)
+            }
